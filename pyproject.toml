@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spherecover"
+version = "0.1.0"
+description = "Finite-sample formulas for random spherical cap coverage in all dimensions"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Grant Boquet", email = "grant.boquet@gmail.com" }]
+keywords = [
+    "geometric probability",
+    "spherical coverage",
+    "smallest enclosing cap",
+    "circumradius",
+    "directional statistics",
+    "Wendel theorem",
+    "topological data analysis",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Mathematics",
+]
+# Core dependency is numpy only -- everything analytic and the Monte-Carlo
+# reference run on numpy alone.
+dependencies = ["numpy>=1.20"]
+
+[project.optional-dependencies]
+# Faster / higher-dimensional Monte-Carlo covering radius via scipy's
+# SphericalVoronoi. Not required for any analytic result.
+sim = ["scipy>=1.7"]
+# Symbolic (exact) versions of the closed forms via spherecover.symbolic.
+symbolic = ["sympy>=1.9"]
+# Everything needed to run the example notebooks and scripts.
+examples = ["matplotlib>=3.4", "jupyter"]
+test = ["pytest>=7.0", "scipy>=1.7", "sympy>=1.9"]
+
+[project.urls]
+Homepage = "https://github.com/grantboquet/spherecover"
+Source = "https://github.com/grantboquet/spherecover"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

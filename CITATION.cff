@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it and the accompanying paper."
+title: "spherecover: finite-sample formulas for random spherical cap coverage"
+authors:
+  - family-names: Boquet
+    given-names: Grant
+    email: grant.boquet@gmail.com
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/grantboquet/spherecover"
+keywords:
+  - geometric probability
+  - spherical coverage
+  - smallest enclosing cap
+  - directional statistics
+references:
+  - type: article
+    title: "Finite-sample formulas for random spherical cap coverage in all dimensions"
+    authors:
+      - family-names: Boquet
+        given-names: Grant
+    year: 2026
