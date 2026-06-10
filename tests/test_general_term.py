@@ -53,8 +53,9 @@ def test_voronoi_and_brute_counts_agree():
     # the Voronoi count (empty caps = Voronoi vertices) is the SAME estimator as the
     # brute enumeration, just O(n log n) -- so the factorial moments must match.
     pytest.importorskip("scipy")
-    import numpy as np
     from math import comb
+
+    import numpy as np
     n, alpha = 12, math.radians(70)
     Mv = sc.simulate.empty_circumcap_counts(n, alpha, trials=4000,
                                             rng=np.random.default_rng(0), method="voronoi")

@@ -19,6 +19,23 @@ def test_euler_envelope_can_exceed_one_below_hemisphere():
     assert val > 1.0
 
 
+def test_euler_envelope_nerve_matches_closed_form_s2():
+    # the per-sample Cech-nerve Euler characteristic, averaged, reproduces the S^2
+    # closed form -- validating the general-dimension estimator
+    n, alpha = 8, math.radians(72)
+    closed = sc.vacancy_expected_euler(n, alpha, dim=2)
+    nerve = sc.vacancy_expected_euler(n, alpha, dim=2, method="nerve",
+                                      trials=1500, seed=0)
+    assert nerve == pytest.approx(closed, abs=0.05)
+
+
+def test_euler_envelope_higher_dimension_runs():
+    # numeric Euler envelope in dimension > 2 (nerve Monte-Carlo) -- a finite value,
+    # no NotImplementedError
+    val = sc.vacancy_expected_euler(8, math.radians(70), dim=3, trials=400)
+    assert math.isfinite(val)
+
+
 def test_overlap_type_counts():
     assert len(sc.overlap_types(1)) == 1
     assert len(sc.overlap_types(2)) == 3

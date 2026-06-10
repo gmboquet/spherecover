@@ -1,0 +1,29 @@
+# Development / CI toolchain for `spherecover`.
+#
+# Mirrors the optional extras in pyproject.toml so contributors can build a full
+# environment in one shot:
+#     python -m venv .venv
+#     . .venv/bin/activate
+#     pip install -r requirements-dev.txt
+#     pip install -e .
+#     pytest
+#
+# Pinned with lower bounds (not exact pins) so the package keeps working against
+# current releases; CI exercises the floor and the latest on a Python matrix.
+
+-r requirements.txt
+
+# Optional accelerators and symbolics (the [sim] and [symbolic] extras)
+scipy>=1.7
+sympy>=1.9
+
+# Test runner and coverage
+pytest>=7.0
+pytest-cov>=4.0
+
+# Notebook / plotting toolchain (the [examples] extra)
+matplotlib>=3.4
+jupyter
+
+# Linting / formatting (optional but wired into `make lint`)
+ruff>=0.4

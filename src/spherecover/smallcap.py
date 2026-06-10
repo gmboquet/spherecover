@@ -1,10 +1,9 @@
 r"""The small-cap regime, :math:`\alpha\le\pi/2`: the empty-circumcap expansion.
 
 Below the hemisphere the dual smallest-enclosing cap is non-convex and the
-Euler-characteristic shortcut fails, so there is no known elementary closed form for
-the coverage probability. This module provides the exact finite handle: non-coverage
-is the finite union of *empty oriented circumcap* events supported by :math:`d=m+1`
-centres, and finite inclusion--exclusion over those witnesses,
+Euler-characteristic shortcut fails. This module provides the finite handle:
+non-coverage is the finite union of *empty oriented circumcap* events supported by
+:math:`d=m+1` centres, and finite inclusion--exclusion over those witnesses,
 
 .. math::
     \Pr(\text{not cover}) = \sum_{k\ge1}(-1)^{k+1}S_k ,
@@ -141,7 +140,8 @@ def _two_cap_fraction(r1, r2, d, dim, ring_tab, Zm, gl):
     theta = r1[:, None] * x[None, :]                   # (B, Q) in [0, r1]
     st, ct = np.sin(theta), np.cos(theta)
     sd = np.clip(np.sin(d), 1e-12, None)[:, None]
-    arg = np.clip((np.cos(r2)[:, None] - ct * np.cos(d)[:, None]) / (np.clip(st, 1e-12, None) * sd), -1.0, 1.0)
+    num = np.cos(r2)[:, None] - ct * np.cos(d)[:, None]
+    arg = np.clip(num / (np.clip(st, 1e-12, None) * sd), -1.0, 1.0)
     psi = np.arccos(arg)
     ringfrac = np.interp(psi, ring_tab[0], ring_tab[1])
     integrand = st ** (dim - 1) * ringfrac
