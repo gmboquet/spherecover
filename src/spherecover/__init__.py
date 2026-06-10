@@ -43,6 +43,7 @@ from .convex import (
     coverage_probability,
     hemisphere_coverage_probability,
     min_enclosing_cap_cdf,
+    smallest_enclosing_cap,
     wendel_noncoverage_probability,
 )
 from .euler import (
@@ -53,11 +54,11 @@ from .euler import (
 from .geometry import cap_area_fraction, spherical_lens_area_fraction
 from .hypergraph import overlap_types, overlap_types_with_edges
 from .simulate import (
+    coverage_probability_mc,
     covering_radius,
     empty_cap_radii,
     empty_circumcap_count,
     empty_circumcap_counts,
-    coverage_probability_mc,
     sample_uniform_sphere,
 )
 from .smallcap import (
@@ -82,6 +83,7 @@ __all__ = [
     "smallcap",
     "symbolic",
     # convex regime
+    "smallest_enclosing_cap",
     "min_enclosing_cap_cdf",
     "coverage_probability",
     "wendel_noncoverage_probability",

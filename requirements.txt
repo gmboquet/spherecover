@@ -1,0 +1,12 @@
+# Core runtime dependency for the `spherecover` package.
+#
+# The analytic core depends ONLY on NumPy. Everything else (SciPy-accelerated
+# Monte-Carlo, SymPy symbolics, plotting) is optional and lives in the
+# `[sim]`, `[symbolic]`, and `[examples]` extras of pyproject.toml.
+#
+# For development, install the package itself in editable mode instead of, or in
+# addition to, this file:
+#     pip install -e .
+# and use requirements-dev.txt for the test/example toolchain.
+
+numpy>=1.20

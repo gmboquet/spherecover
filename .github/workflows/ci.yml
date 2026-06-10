@@ -1,0 +1,92 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ------------------------------------------------------------------ #
+  #  Job 1: prove the core runs on NumPy ALONE.                         #
+  #  Installs the package with --no-deps plus only numpy + pytest, then #
+  #  runs the suite. SciPy/SymPy-dependent tests skip gracefully; the   #
+  #  core-isolation tests actively assert no optional import sneaks in. #
+  # ------------------------------------------------------------------ #
+  core-only:
+    name: core (numpy only) - py${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Create isolated venv with only the core dependency
+        run: |
+          python -m venv .venv
+          . .venv/bin/activate
+          python -m pip install --upgrade pip
+          pip install numpy pytest
+          pip install -e . --no-deps
+      - name: Assert SciPy and SymPy really are absent
+        run: |
+          . .venv/bin/activate
+          python - <<'PY'
+          import importlib.util as u
+          assert u.find_spec("scipy") is None, "scipy should NOT be installed in the core job"
+          assert u.find_spec("sympy") is None, "sympy should NOT be installed in the core job"
+          import spherecover  # must import on numpy alone
+          print("core import OK on", spherecover.__name__)
+          PY
+      - name: Run the suite (optional-dep tests skip)
+        run: |
+          . .venv/bin/activate
+          pytest -rs
+
+  # ------------------------------------------------------------------ #
+  #  Job 2: the full toolchain (all extras) across a Python matrix.     #
+  # ------------------------------------------------------------------ #
+  full:
+    name: full (all extras) - py${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Create venv and install everything
+        run: |
+          python -m venv .venv
+          . .venv/bin/activate
+          python -m pip install --upgrade pip
+          pip install -e ".[test]"
+      - name: Run the full suite with coverage
+        run: |
+          . .venv/bin/activate
+          pytest --cov=spherecover --cov-report=term-missing
+
+  # ------------------------------------------------------------------ #
+  #  Job 3: lint / format check (non-blocking style gate).             #
+  # ------------------------------------------------------------------ #
+  lint:
+    name: lint (ruff)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ruff
+      - run: ruff check src tests

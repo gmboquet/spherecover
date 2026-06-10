@@ -139,10 +139,13 @@ def empty_cap_radii(n: int, dim: int = 2, trials: int = 20000, rng=None):
     :math:`S^{\mathrm{dim}}`, the array of empty-circumcap angular radii -- the radii of
     the spherical-Voronoi vertices (each a deepest local hole). Requires SciPy.
 
-    The empty deep circumcaps are exactly these vertices, so the empty-circumcap count
-    at any threshold is :math:`M(\alpha)=\#\{\rho_i>\alpha\}` and **every**
-    :math:`\alpha` and every Bonferroni order follow from one simulation. Computed in
-    :math:`O(n\log n)` per sample (vs :math:`O(n^{\,\mathrm{dim}+2})` for the brute).
+    For generic samples, the empty deep circumcaps are these vertices, so the
+    empty-circumcap count at any threshold is
+    :math:`M(\alpha)=\#\{\rho_i>\alpha\}` and **every** :math:`\alpha` and every
+    Bonferroni order follow from one simulation. On :math:`S^2` this is
+    :math:`O(n\log n)` per sample; in higher fixed dimensions the complexity is the
+    usual dimension-dependent convex-hull/Voronoi complexity (vs
+    :math:`O(n^{\,\mathrm{dim}+2})` for the brute enumeration).
     """
     try:
         from scipy.spatial import SphericalVoronoi
@@ -168,10 +171,10 @@ def empty_circumcap_counts(n: int, alpha: float, dim: int = 2, trials: int = 200
     factorial moments :math:`\mathbb E\binom{M}{k}` are the Bonferroni terms
     :math:`S_k`, computed exactly per sample.
 
-    ``method``: ``"voronoi"`` reads :math:`M` off the spherical-Voronoi diagram in
-    :math:`O(n\log n)` (the empty caps are exactly the Voronoi vertices) -- exact and
-    far faster, enabling many more samples for the same budget; ``"brute"`` enumerates
-    all :math:`\binom n{\mathrm{dim}+1}` candidate circumcaps; ``"auto"`` (default) uses
+    ``method``: ``"voronoi"`` reads :math:`M` off the spherical-Voronoi diagram
+    (generically, the empty caps are the Voronoi vertices), enabling many more samples
+    for the same budget; ``"brute"`` enumerates all
+    :math:`\binom n{\mathrm{dim}+1}` candidate circumcaps; ``"auto"`` (default) uses
     Voronoi when SciPy is installed.
     """
     rng = np.random.default_rng() if rng is None else rng

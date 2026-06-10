@@ -38,7 +38,17 @@ sim = ["scipy>=1.7"]
 symbolic = ["sympy>=1.9"]
 # Everything needed to run the example notebooks and scripts.
 examples = ["matplotlib>=3.4", "jupyter"]
-test = ["pytest>=7.0", "scipy>=1.7", "sympy>=1.9"]
+test = ["pytest>=7.0", "pytest-cov>=4.0", "scipy>=1.7", "sympy>=1.9"]
+# The full development toolchain: tests, notebooks, and the linter.
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "scipy>=1.7",
+    "sympy>=1.9",
+    "matplotlib>=3.4",
+    "jupyter",
+    "ruff>=0.4",
+]
 
 [project.urls]
 Homepage = "https://github.com/grantboquet/spherecover"
@@ -49,3 +59,21 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+# pyflakes (F), pycodestyle errors (E), warnings (W), isort (I), pyupgrade (UP)
+select = ["E", "F", "W", "I", "UP"]
+ignore = [
+    "E741",  # math notation reuses single-letter names (l, O) deliberately
+    "E731",  # short local mathematical closures (capfrac, lens, ...) read better as lambdas
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Tests use `sympy = pytest.importorskip(...)` before importing, and long
+# single-assertion lines comparing closed forms to simulation are clearer unwrapped.
+"tests/*" = ["E402", "E501"]
